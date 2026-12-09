@@ -80,7 +80,7 @@ npm start
 
 `scripts/build-runner.mjs` copies upstream runner source into ignored `.build/runner/` and injects the authentication/transport hook plus `relay/session.go.txt` for transfers. It builds against the unmodified upstream module. Both injection anchors are checked and fail if an upstream change requires review. Upstream source is not modified or committed here. `npm run test:network` exercises real small-MTU transport, hub interaction encoding, and transfer destination checks.
 
-`upstream/` is a Git submodule pinned to `aa3c56f`. Local uncommitted changes in another checkout are not included. Update the pin deliberately, then rebuild and retest the protocol, renderer and control API together. Build outputs, cache, logs and credentials are ignored.
+`upstream/` is a Git submodule pinned to the compatible go-test-bds revision. Local uncommitted changes in another checkout are not included. Update the pin deliberately, then rebuild and retest the protocol, renderer and control API together. Build outputs, cache, logs and credentials are ignored.
 
 The pinned upstream build currently reports three high-severity development-dependency audit findings (Vite, nanoid and source-map-js). These are not dependencies of the Node relay; the hosted frontend is a static production bundle. Do not expose the upstream Vite development server. Updating the upstream build-tool pin and rerunning its suite remains outstanding.
 
